@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: "Daniel Litt's Problem #1 (Lam-Litt Conjecture): Eisenstein's Bounded-Denominator Theorem for Algebraic Power Series"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Gotthold Eisenstein's (1852)
+    bounded-denominator theorem (LamLitt.lam_litt.variants.eisenstein) from Daniel Litt's Problem #1
+    (https://www.problemsilike.com/1) and Yeuk Hay Joshua Lam and Daniel Litt's paper on algebraicity
+    and integrality of solutions to algebraic differential equations (arXiv:2501.13175), matching
+    FormalConjectures/LittProblems/1.lean in google-deepmind/formal-conjectures (commit
+    e59248cf36535a88c7294aab38b7e07d6efa4d07) character for character. Proves that for every formal
+    power series f : PowerSeries Q satisfying IsAlgebraic (Polynomial Q) f (with respect to the
+    canonical stock-Mathlib PowerSeries.algebraPolynomial instance Algebra (Polynomial Q) (PowerSeries Q)),
+    there exists N : Nat such that IsCoeffIntegralAdjointInvNat f N holds, i.e., for every n : Nat,
+    PowerSeries.coeff n f belongs to LamLitt.ZAdjoinInvNat N = Algebra.adjoin Z {(1 / N : Q)}.
+    The proof is completely elementary and self-contained via minimal-degree characteristic-zero
+    annihilating polynomials, rational denominator clearing, and Hensel-Taylor truncation handling
+    arbitrary origin ramification order m >= 0 without Puiseux series or number-field splitting,
+    with 0 placeholders, 0 custom axioms, and 0 native_decide.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  - math.CA
+  msc2020:
+  - '11S80'
+  - '12E05'
+  - '13F25'
+  - '14G20'
+  - '68V20'
+sources:
+- title: 'Über eine allgemeine Eigenschaft der Reihen-Entwicklungen aller algebraischen Funktionen'
+  authors:
+  - Gotthold Eisenstein
+  type: paper
+  relationship: formalizes
+  id: https://books.google.com/books?id=m4dFAAAAcAAJ&pg=PA441
+  location: 'Bericht über die zur Bekanntmachung geeigneten Verhandlungen der Königl. Preuss. Akademie der Wissenschaften zu Berlin (1852), pp. 441-443'
+  note: >-
+    Proves that every formal power series f(z) in Q[[z]] algebraic over Q[z] has bounded
+    denominators: there exists a positive integer N such that all coefficients of f(z) lie in Z[1/N].
+- title: 'Algebraicity and integrality of solutions to differential equations'
+  authors:
+  - Yeuk Hay Joshua Lam
+  - Daniel Litt
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2501.13175
+  location: 'arXiv:2501.13175 (2025), Section 1.1, Implication (1) => (2)'
+  note: >-
+    Formulates the Lam-Litt conjecture equating (1) algebraicity over Q[z], (2) Z[1/N]-integrality
+    of all power-series coefficients, and (3) superlinear omega(p)-integrality for regular rational
+    ODE solutions in Q[[z]], recording Eisenstein's theorem as the unconditional direction (1) => (2).
+- title: "Problems I Like — Problem 1: Algebraic solutions to algebraic ODEs"
+  authors:
+  - Daniel Litt
+  type: web
+  relationship: formalizes
+  id: https://www.problemsilike.com/1
+  location: 'https://www.problemsilike.com/1'
+  note: >-
+    Daniel Litt's Problem #1 problem page posing the converse integrality-to-algebraicity question
+    for rational ODE power-series solutions alongside Eisenstein's classical direction (1) => (2).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e59248cf36535a88c7294aab38b7e07d6efa4d07/FormalConjectures/LittProblems/1.lean
+  relationship: aligns_with
+  note: >-
+    Aligns verbatim with LamLitt.ℤAdjoinInvNat, LamLitt.IsCoeffIntegralAdjointInvNat, and
+    LamLitt.lam_litt.variants.eisenstein in FormalConjectures/LittProblems/1.lean at
+    google-deepmind/formal-conjectures commit e59248cf36535a88c7294aab38b7e07d6efa4d07.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proof of LamLitt.lam_litt.variants.eisenstein over stock
+    Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
+      external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e59248cf36535a88c7294aab38b7e07d6efa4d07,
+    stock-Mathlib PowerSeries.algebraPolynomial instance identity, zero constant-AST mismatch
+    between Challenge and Solution, zero native_decide usage, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: LamLitt
+  statements:
+  - source: "Eisenstein (1852) / Lam-Litt (2025, arXiv:2501.13175) Implication (1) => (2): for every f : PowerSeries Q algebraic over Polynomial Q, there exists N : Nat such that IsCoeffIntegralAdjointInvNat f N"
+    lean: LamLitt.lam_litt.variants.eisenstein
+    module: Solution
+    status: proved
+    note: >-
+      Proved by selecting a minimal-degree nonzero annihilating polynomial p in (Polynomial Q)[Y]
+      (guaranteeing aeval f p.derivative != 0 in characteristic 0), clearing all rational coefficient
+      denominators into Q, letting m >= 0 be the valuation of Q.derivative(f) with leading nonzero
+      coefficient c in Q^x, setting N = (c^-1).den * prod_{j <= m} (coeff j f).den, and running
+      strong induction via Polynomial.exists_mul_sq_add_linear_part_eq_eval_add on f = A_n + X^(m+1+n) r_n
+      at degree 2m + 1 + n.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Gotthold Eisenstein, Yeuk Hay Joshua Lam, and Daniel Litt.

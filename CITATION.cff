@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Daniel Litt's Problem #1 (Lam-Litt Conjecture): Eisenstein's Bounded-Denominator Theorem in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Eisenstein theorem
+  - Lam-Litt conjecture
+  - Daniel Litt Problem 1
+  - algebraic power series
+  - bounded denominators
+  - Hensel-Taylor recursion
